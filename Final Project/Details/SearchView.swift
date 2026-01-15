@@ -8,8 +8,25 @@
 import SwiftUI
 
 struct SearchView: View {
+    @State private var search: String = ""
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        HStack{
+            HStack{
+                Image(systemName: "magnifyingglass")
+                    .padding(.leading)
+                
+                TextField("Recipes,Ingredients and More", text: $search)
+                    .padding()
+                    .foregroundStyle(.white)
+            }
+            .background(Color.white)
+            .cornerRadius(12)
+            
+            Button("Cancel"){
+                
+            }
+        }
+        .padding(.horizontal)
     }
 }
 

@@ -21,7 +21,7 @@ struct GradientButton: View {
             .foregroundStyle(.white)
             .padding(.vertical, 12)
             .padding(.horizontal, 35)
-            .background(Color.appPurple, in: .capsule)
+            .background(Color.orange, in: .capsule)
         })
     }
 }

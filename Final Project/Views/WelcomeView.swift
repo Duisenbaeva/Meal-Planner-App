@@ -38,7 +38,7 @@ struct WelcomeView: View {
                     .offset(y: 150)
                     .ignoresSafeArea()
                 
-                // Welcome Text
+                
                 VStack {
                     Text("Welcome to Meal Planner")
                         .font(.largeTitle.bold())
@@ -54,7 +54,6 @@ struct WelcomeView: View {
                 }
             }
             .onAppear {
-                // Automatically go to login after 5 seconds
                 DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
                     withAnimation {
                         isActive = true

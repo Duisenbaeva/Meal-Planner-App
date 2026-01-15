@@ -12,10 +12,12 @@ struct SignUp: View {
     @State private var emailID: String = ""
     @State private var fullName: String = ""
     @State private var password: String = ""
+    @State private var goToStepOne: Bool = false
+    @Binding var showCircle: Bool
     var body: some View {
         VStack(alignment: .leading, spacing: 15, content: {
-            Spacer(minLength: 0)
             
+            Spacer(minLength: 0)
             
             Text("SignUp")
                 .font(.largeTitle)
@@ -27,33 +29,39 @@ struct SignUp: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(.gray)
                 .padding(.top, -5)
-            VStack(spacing: 25){
+            
+            VStack(spacing: 25) {
+                
                 CustomTF(sFIcon: "at", hint: "Email ID", value: $emailID)
                 CustomTF(sFIcon: "person", hint: "Full Name", value: $fullName)
+                
                 CustomTF(sFIcon: "lock", hint: "Password", isPassword: true, value: $password)
                     .padding(.top, 5)
-               
-               
                 
-                
+               
                 GradientButton(title: "Continue", icon: "arrow.right") {
-                    
+                    goToStepOne = true
                 }
                 .hSpacing(.trailing)
                 .disableWithOpacity(emailID.isEmpty || password.isEmpty || fullName.isEmpty)
                 
+                
+                NavigationLink("", destination: StepOne(showCircle: $showCircle), isActive: $goToStepOne)
+                    .hidden()
             }
             .padding()
+            
             Spacer(minLength: 0)
             
-            HStack(spacing:6){
+            HStack(spacing: 6) {
                 Text("Already have an account?")
                     .foregroundStyle(.gray)
-                Button("Login"){
+                
+                Button("Login") {
                     showSignUp.toggle()
                 }
                 .fontWeight(.bold)
-                .tint(.appPurple)
+                .tint(.orange)
             }
             .font(.callout)
             .hSpacing()
